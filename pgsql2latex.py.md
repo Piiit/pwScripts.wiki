@@ -76,6 +76,7 @@ For example
     B |  7 |  9
 
    -- TIKZ: timeline, 0, 10, time
+   -- TIKZ: config, figure01, The input for our examples taken from listing~\ref{lst:input}
 ```
 
 Changelog
