@@ -58,8 +58,18 @@ describe which types are supported:
      picture, or for the standalone tikzpicture file.
 
 
-For example
------------
+Example
+-------
+If you run the following code as a file with `psql -a -d DBNAME -f FILENAME`...
+```
+   -- TIKZ: relation, r, ts, te, Input relation r
+   TABLE r;
+   -- TIKZ: relation, s, ts, te, Input relation s
+   SELECT * FROM s WHERE a='B';
+   -- TIKZ: timeline, 0, 10, time
+   -- TIKZ: config, figure01, The input for our examples taken from listing~\ref{lst:input}
+```
+...then you get the following output, which serves as input to **pgsql2latex.py**.
 ```
    -- TIKZ: relation, r, ts, te, Input relation r
    TABLE r;
@@ -80,6 +90,8 @@ For example
    -- TIKZ: timeline, 0, 10, time
    -- TIKZ: config, figure01, The input for our examples taken from listing~\ref{lst:input}
 ```
+The full piped command is then: `psql -a -d DBNAME -f FILENAME | pgsql2latex.py -o OUTPUTFILE -`.
+To use the `OUTPUTFILE` inside a LaTex document, just add a input-command `\input{OUTPUTFILE}`. 
 
 Changelog
 ---------
