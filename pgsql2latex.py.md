@@ -34,9 +34,9 @@ output, and creates a standalone TIKZ tex-figure, or combined table/figure
 LaTex file to be used with `\input{filename}`. To configure each output
 table or timeline a SQL comment starting with `TIKZ:` must be provided. In
 addtion this script needs the following prerequisites for the input:
-  1) There must be at least 2 columns for VALID TIME for each table
-  2) Each relation must have a TIKZ config line as SQL comment (see below)
-  3) A single timeline can be defined with `TIKZ: timeline, from, to, desc`
+  1. There must be at least 2 columns for VALID TIME for each table
+  2. Each relation must have a TIKZ config line as SQL comment (see below)
+  3. A single timeline can be defined with `TIKZ: timeline, from, to, desc`
      This is optional.
 
 We do not use some Python PostgreSQL libs here, because TEMPORAL OPERATORS are
