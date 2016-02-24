@@ -1,4 +1,4 @@
-## TIKZ IMAGE GENERATOR FOR TIMELINE AND TEMPORAL TUPLES
+## LaTex table and image generator for timelines and temporal tables
 
 Introduction
 ------------
