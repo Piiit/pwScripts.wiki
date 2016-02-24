@@ -11,6 +11,7 @@ usage: pgsql2latex.py [-h] [--manual] [-o FILE] [-a | -t | -f | -F] FILE
 
 positional arguments:
   FILE                  Input files taken from the "psql --echo-all" output
+                        Write a dash (i.e., `-`) if you wanna use STDIN.
 
 optional arguments:
   -h, --help            show this help message and exit
