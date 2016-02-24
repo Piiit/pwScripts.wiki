@@ -1,0 +1,73 @@
+## TIKZ IMAGE GENERATOR FOR TIMELINE AND TEMPORAL TUPLES
+
+Introduction
+------------
+Reads an PostgreSQL (psql --echo-all, see man-page of psql for further details)
+output, and creates a standalone TIKZ tex-figure, or combined table/figure
+LaTex file to be used with \input{filename}. To configure each output
+table or timeline a SQL comment starting with "TIKZ:" must be provided. In
+addtion this script needs the following prerequisites for the input:
+  1) There must be at least 2 columns for VALID TIME for each table
+  2) Each relation must have a TIKZ config line as SQL comment (see below)
+  3) A single timeline can be defined with "TIKZ: timeline, from, to, desc"
+     This is optional.
+
+We do not use some Python PostgreSQL libs here, because TEMPORAL OPERATORS are
+not supported yet. Another reason is that we can create output files manually,
+if we do not have a (TEMPORAL) POSTGRESQL instance running.
+
+
+TIKZ-comment syntax
+-------------------
+First argument after "TIKZ: " is the type of drawing. The following lines
+describe which types are supported:
+  1. ```-- TIKZ: relation, [abbrev], start column, end column, description```
+     The abbreviation is optional (it is used for tuple names).
+  2. ```-- TIKZ: timeline, from, to, description```
+  3. ```-- TIKZ: config, label, caption```
+     The label and caption of this line is used for the combined table/figure
+     picture, or for the standalone tikzpicture file.
+
+
+For example
+-----------
+```
+   -- TIKZ: relation, r, ts, te, Input relation r
+   TABLE r;
+    a | ts | te
+   ---+----+----
+    B |  1 |  7
+    B |  3 |  9
+    G |  8 | 10
+
+   -- TIKZ: relation, s, ts, te, Input relation s
+   SELECT * FROM s WHERE a='B';
+    a | ts | te
+   ---+----+----
+    B |  2 |  5
+    B |  3 |  4
+    B |  7 |  9
+
+   -- TIKZ: timeline, 0, 10, time
+```
+
+Changelog
+---------
+  * 0.4
+      - config line added to provide "label" and "caption" to LaTex
+      - command line arguments (see usage output for details; i.e., --help)
+  * 0.3
+      - Parser becomes a generator (i.e., we use yield)
+      - Parser simplified, returns only tokens to reuse it later for other
+        projects
+      - String formatting unified
+  * 0.2
+      - Reads configs from SQL comments with prefix "-- TIKZ"
+      - Checks if TIKZ configs and data input matches
+      - Different string formatting techniques tested (just for fun!)
+      - Skips SQL commands
+      - pylint errors and warnings fixed (most)
+  * 0.1
+      - Creates a standalone tikz picture from a PostgreSQL output
+      - Skips comments and empty lines
+      - Restriction: Hard-coded configuration
