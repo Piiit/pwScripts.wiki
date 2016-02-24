@@ -1,5 +1,32 @@
 ## LaTex table and image generator for timelines and temporal tables
 
+Download
+--------
+ * [pgsql2latex.py](https://github.com/Piiit/pwScripts/blob/master/pgsql2latex.py)
+
+Usage
+-----
+```
+usage: pgsql2latex.py [-h] [--manual] [-o FILE] [-a | -t | -f | -F] FILE
+
+positional arguments:
+  FILE                  Input files taken from the "psql --echo-all" output
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --manual              Print a short manual showing the module docstring of
+                        pgsql2latex.py
+  -o FILE, --output FILE
+                        Put output into FILE; default is STDOUT
+  -a, --all             OUTPUT TYPE: Output the LaTex table and the TIKZ
+                        figure side-by-side. This is the default.
+  -t, --table-only      OUTPUT TYPE: Output the LaTex table only.
+  -f, --figure-only     OUTPUT TYPE: Output the TIKZ figure only.
+  -F, --figure-standalone
+                        OUTPUT TYPE: Output the TIKZ figure as a standalone
+                        LaTex file.
+```
+
 Introduction
 ------------
 Reads an PostgreSQL (`psql --echo-all`, see man-page of psql for further details)
