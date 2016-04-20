@@ -1,23 +1,17 @@
-## LaTex table and image generator for timelines and temporal tables
-
-![Screenshot of Latex document](https://github.com/Piiit/pwScripts/blob/master/res/pgsql2latex-screen01.jpg)
-Download
---------
- * [pw_pgsql2latex.py](https://github.com/Piiit/pwScripts/blob/master/pw_pgsql2latex.py)
+## LATEX TABLE AND IMAGE GENERATOR FOR TIMELINES AND TEMPORAL TABLES
 
 Usage
 -----
-```
-usage: pgsql2latex.py [-h] [--manual] [-o FILE] [-a | -t | -f | -F] FILE
+usage: pw_pgsql2latex.py [-h] [--manual] [-o FILE] [-a | -t | -f | -F] FILE
 
 positional arguments:
   FILE                  Input files taken from the "psql --echo-all" output
-                        Write a dash (i.e., `-`) if you wanna use STDIN.
+                        Use a dash, i.e. -, if you want to use STDIN.
 
 optional arguments:
   -h, --help            show this help message and exit
   --manual              Print a short manual showing the module docstring of
-                        pgsql2latex.py
+                        pw_pgsql2latex.py
   -o FILE, --output FILE
                         Put output into FILE; default is STDOUT
   -a, --all             OUTPUT TYPE: Output the LaTex table and the TIKZ
@@ -27,15 +21,28 @@ optional arguments:
   -F, --figure-standalone
                         OUTPUT TYPE: Output the TIKZ figure as a standalone
                         LaTex file.
-```
+
+Generate LaTex and TIKZ files from PostgreSQL's `psql` command output
+
+![Screenshot of Latex document](https://github.com/Piiit/pwScripts/blob/master/res/pgsql2latex-screen01.jpg)
+
+
+Download
+--------
+ * [pw_pgsql2latex.py](https://github.com/Piiit/pwScripts/blob/master/pw_pgsql2latex.py)
+
+
+Usage
+-----
+(automatically printed from `argparse` module)
 
 Introduction
 ------------
-Reads an PostgreSQL (`psql --echo-all`, see man-page of psql for further details)
-output, and creates a standalone TIKZ tex-figure, or combined table/figure
-LaTex file to be used with `\input{filename}`. To configure each output
-table or timeline a SQL comment starting with `TIKZ:` must be provided. In
-addition this script needs the following prerequisites for the input:
+Reads an PostgreSQL (`psql --echo-all`, see man-page of psql for further
+details) output, and creates a standalone TIKZ tex-figure, or combined
+table/figure LaTex file to be used with `\input{filename}`. To configure each
+output table or timeline a SQL comment starting with `TIKZ:` must be provided.
+In addition this script needs the following prerequisites for the input:
   1. There must be at least 2 columns for VALID TIME for each table
   2. Each relation must have a TIKZ config line as SQL comment (see below)
   3. A single timeline can be defined with `TIKZ: timeline, from, to, desc`
@@ -50,7 +57,8 @@ TIKZ-comment syntax
 -------------------
 First argument after `TIKZ:` is the type of drawing. The following lines
 describe which types are supported:
-  1. `-- TIKZ: relation[-table], [abbrev], start column, end column, description` <br>
+  1. `-- TIKZ: relation[-table], [abbrev], start column, end column,
+     description` <br>
      If you put `relation-table` as drawing-type, a table and a diagram will be
      printed.
      The abbreviation is optional (it is used for tuple names). If you want to
@@ -85,7 +93,8 @@ If you run the following code as a file with `psql -a -d DBNAME -f FILENAME`...
    -- TIKZ: timeline, 0, 10, time
    -- TIKZ: config, figure01, This is a caption (latex-syntax possible)
 ```
-...then you get the following output, which serves as input to **pw_pgsql2latex.py**.
+...then you get the following output, which serves as input to
+ **pw_pgsql2latex.py**.
 ```
    -- TIKZ: relation, r, ts, te, Input relation r
    TABLE r;
@@ -110,8 +119,10 @@ If you run the following code as a file with `psql -a -d DBNAME -f FILENAME`...
    -- TIKZ: config, caption, Input relations \textbf{r} and \textbf{s}
 ```
 
-The full piped command is then: `psql -a -d DBNAME -f FILENAME | pgsql2latex.py -o OUTPUTFILE -`.
-To use the `OUTPUTFILE` inside a LaTex document, just add a input-command `\input{OUTPUTFILE}`. 
+The full piped command is then: `psql -a -d DBNAME -f FILENAME |
+pgsql2latex.py -o OUTPUTFILE -`.
+To use the `OUTPUTFILE` inside a LaTex document, just add a input-command
+ `\input{OUTPUTFILE}`.
 
 Changelog
 ---------
@@ -139,4 +150,6 @@ Changelog
       - Creates a standalone tikz picture from a PostgreSQL output
       - Skips comments and empty lines
       - Restriction: Hard-coded configuration
+
+
 
