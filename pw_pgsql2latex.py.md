@@ -13,7 +13,8 @@ Download
 
 Usage
 -----
-```usage: pw_pgsql2latex.py [-h] [--manual] [-o FILE] [-a | -t | -f | -F] FILE
+```
+usage: pw_pgsql2latex.py [-h] [--manual] [-o FILE] [-a | -t | -f | -F] FILE
 
 positional arguments:
   FILE                  Input files taken from the "psql --echo-all" output
