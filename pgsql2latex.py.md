@@ -35,7 +35,7 @@ Reads an PostgreSQL (`psql --echo-all`, see man-page of psql for further details
 output, and creates a standalone TIKZ tex-figure, or combined table/figure
 LaTex file to be used with `\input{filename}`. To configure each output
 table or timeline a SQL comment starting with `TIKZ:` must be provided. In
-addtion this script needs the following prerequisites for the input:
+addition this script needs the following prerequisites for the input:
   1. There must be at least 2 columns for VALID TIME for each table
   2. Each relation must have a TIKZ config line as SQL comment (see below)
   3. A single timeline can be defined with `TIKZ: timeline, from, to, desc`
@@ -50,13 +50,29 @@ TIKZ-comment syntax
 -------------------
 First argument after "TIKZ: " is the type of drawing. The following lines
 describe which types are supported:
-  1. ```-- TIKZ: relation, [abbrev], start column, end column, description```   
-     The abbreviation is optional (it is used for tuple names).
-  2. ```-- TIKZ: timeline, from, to, description```
-  3. ```-- TIKZ: config, label, caption```  
-     The label and caption of this line is used for the combined table/figure
-     picture, or for the standalone tikzpicture file.
+  1. `-- TIKZ: relation[-table], [abbrev], start column, end column, description` <br>
+     If you put `relation-table` as drawing-type, a table and a diagram will be
+     printed.
+     The abbreviation is optional (it is used for tuple names). If you want to
+     suppress it, do not forget to put the comma separator anyway.
+  2. `-- TIKZ: timeline, from, to, description`
+  3. `-- TIKZ: config, key, value` <br>
+     The key and value of this line is used for the combined table/figure
+     picture, or for the standalone tikzpicture file. You can configure the
+     label and caption of figures for instance.
 
+```
+     Possible configurations by key/value:
+     key                value
+     ------------------------------------------------------------------------
+     label              TEX label \label
+     aption             TEX figure caption
+     subfigure-left     left subfigure column's width
+     subfigure-right    right subfigure column's width. Both subfigure widths
+                        should sum up to 0.9 (0.1 space in between is fixed).
+                        However, I keep it configurable in order to not be too
+                        restrictive.
+```
 
 Example
 -------
@@ -69,7 +85,7 @@ If you run the following code as a file with `psql -a -d DBNAME -f FILENAME`...
    -- TIKZ: timeline, 0, 10, time
    -- TIKZ: config, figure01, This is a caption (latex-syntax possible)
 ```
-...then you get the following output, which serves as input to **pgsql2latex.py**.
+...then you get the following output, which serves as input to **pw_pgsql2latex.py**.
 ```
    -- TIKZ: relation, r, ts, te, Input relation r
    TABLE r;
@@ -88,13 +104,23 @@ If you run the following code as a file with `psql -a -d DBNAME -f FILENAME`...
     B |  7 |  9
 
    -- TIKZ: timeline, 0, 10, time
-   -- TIKZ: config, figure01, This is a caption (latex-syntax possible)
+
+   -- You can refer to this figure with \ref{fig:input001}
+   -- TIKZ: config, label, input001
+   -- TIKZ: config, caption, Input relations \textbf{r} and \textbf{s}
 ```
+
 The full piped command is then: `psql -a -d DBNAME -f FILENAME | pgsql2latex.py -o OUTPUTFILE -`.
 To use the `OUTPUTFILE` inside a LaTex document, just add a input-command `\input{OUTPUTFILE}`. 
 
 Changelog
 ---------
+  * 0.5
+      - TIKZ-config lines are now key/value pairs
+      - Additional config parameters to tweak the TEX output, i.e., subfigure
+        column widths
+  * 0.4.1
+      - BUGFIX: captions are no longer truncated if a comma is found
   * 0.4
       - config line added to provide "label" and "caption" to LaTex
       - command line arguments (see usage output for details; i.e., `--help`)
@@ -113,3 +139,4 @@ Changelog
       - Creates a standalone tikz picture from a PostgreSQL output
       - Skips comments and empty lines
       - Restriction: Hard-coded configuration
+
