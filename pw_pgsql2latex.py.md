@@ -48,7 +48,7 @@ if we do not have a (TEMPORAL) POSTGRESQL instance running.
 
 TIKZ-comment syntax
 -------------------
-First argument after "TIKZ: " is the type of drawing. The following lines
+First argument after `TIKZ:` is the type of drawing. The following lines
 describe which types are supported:
   1. `-- TIKZ: relation[-table], [abbrev], start column, end column, description` <br>
      If you put `relation-table` as drawing-type, a table and a diagram will be
