@@ -1,5 +1,5 @@
 ## LaTex table and image generator for timelines and temporal tables
-Example output:
+
 ![Screenshot of Latex document](https://github.com/Piiit/pwScripts/blob/master/res/pgsql2latex-screen01.jpg)
 Download
 --------
