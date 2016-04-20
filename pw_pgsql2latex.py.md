@@ -3,7 +3,7 @@ Example output:
 ![Screenshot of Latex document](https://github.com/Piiit/pwScripts/blob/master/res/pgsql2latex-screen01.jpg)
 Download
 --------
- * [pgsql2latex.py](https://github.com/Piiit/pwScripts/blob/master/pgsql2latex.py)
+ * [pw_pgsql2latex.py](https://github.com/Piiit/pwScripts/blob/master/pw_pgsql2latex.py)
 
 Usage
 -----
