@@ -1,4 +1,15 @@
-## LATEX TABLE AND IMAGE GENERATOR FOR TIMELINES AND TEMPORAL TABLES
+## LaTex table and image generator for timelines and temporal tables
+
+Generate LaTex and TIKZ files from PostgreSQL's `psql` command output
+
+![Screenshot of Latex document](https://github.com/Piiit/pwScripts/blob/master/res/pgsql2latex-screen01.jpg)
+
+
+Download
+--------
+ * [pw_pgsql2latex.py](https://github.com/Piiit/pwScripts/blob/master/pw_pgsql2latex.py)
+
+
 
 Usage
 -----
@@ -21,20 +32,6 @@ optional arguments:
   -F, --figure-standalone
                         OUTPUT TYPE: Output the TIKZ figure as a standalone
                         LaTex file.
-
-Generate LaTex and TIKZ files from PostgreSQL's `psql` command output
-
-![Screenshot of Latex document](https://github.com/Piiit/pwScripts/blob/master/res/pgsql2latex-screen01.jpg)
-
-
-Download
---------
- * [pw_pgsql2latex.py](https://github.com/Piiit/pwScripts/blob/master/pw_pgsql2latex.py)
-
-
-Usage
------
-(automatically printed from `argparse` module)
 
 Introduction
 ------------
