@@ -14,7 +14,8 @@ Download
 Usage
 -----
 ```
-usage: pw_pgsql2latex.py [-h] [--manual] [-o FILE] [-a | -t | -f | -F] FILE
+usage: pw_pgsql2latex.py [-h] [--manual] [-o FILE] [-a | -A | -t | -f | -F]
+                         FILE
 
 positional arguments:
   FILE                  Input files taken from the "psql --echo-all" output
@@ -28,6 +29,8 @@ optional arguments:
                         Put output into FILE; default is STDOUT
   -a, --all             OUTPUT TYPE: Output the LaTex table and the TIKZ
                         figure side-by-side. This is the default.
+  -A, --All             OUTPUT TYPE: Output the LaTex table above the TIKZ
+                        figure.
   -t, --table-only      OUTPUT TYPE: Output the LaTex table only.
   -f, --figure-only     OUTPUT TYPE: Output the TIKZ figure only.
   -F, --figure-standalone
@@ -47,6 +50,8 @@ In addition this script needs the following prerequisites for the input:
   3. A single timeline can be defined with `TIKZ: timeline, from, to, desc`
      This is optional.
 
+NB: Since version 0.8 it also supports TSV files, instead of PostgreSQL output.
+
 We do not use some Python PostgreSQL libs here, because TEMPORAL OPERATORS are
 not supported yet. Another reason is that we can create output files manually,
 if we do not have a (TEMPORAL) POSTGRESQL instance running.
@@ -56,12 +61,14 @@ TIKZ-comment syntax
 -------------------
 First argument after `TIKZ:` is the type of drawing. The following lines
 describe which types are supported:
-  1. `-- TIKZ: relation[-table], [abbrev], start column, end column,
+  1. `-- TIKZ: relation[-table], [abbrev], start column, [end column],
      description` <br>
      If you put `relation-table` as drawing-type, a table and a diagram will be
      printed.
      The abbreviation is optional (it is used for tuple names). If you want to
      suppress it, do not forget to put the comma separator anyway.
+     If `end column` is empty, the parser assumes a PostgreSQL rangetype at
+     `start column`.
   2. `-- TIKZ: timeline, from, to, description`
   3. `-- TIKZ: config, key, value` <br>
      The key and value of this line is used for the combined table/figure
@@ -73,12 +80,16 @@ describe which types are supported:
      key                value
      ------------------------------------------------------------------------
      label              TEX label \label
-     aption             TEX figure caption
+     caption            TEX figure caption
      subfigure-left     left subfigure column's width
      subfigure-right    right subfigure column's width. Both subfigure widths
                         should sum up to 0.9 (0.1 space in between is fixed).
                         However, I keep it configurable in order to not be too
                         restrictive.
+     tablecaption       subfigure's table caption
+     tablelabel         subfigure's table label
+     graphcaption       subfigure's graph caption
+     graphlabel         subfigure's graph label
 ```
 
 Example
@@ -118,6 +129,11 @@ If you run the following code as a file with `psql -a -d DBNAME -f FILENAME`...
    -- TIKZ: config, caption, Input relations \textbf{r} and \textbf{s}
 ```
 
+You can also use TSV for relations, instead of PostgreSQL outputs. If you want to do
+so, add `-- TIKZ: TSV` as very first line of your input file. The first non-comment
+line will be interpreted as beginning of a table, that is, the header followed by
+some lines representing tuples. NB: Separate each header or tuple with tabulators.
+
 The full piped command is then: `psql -a -d DBNAME -f FILENAME |
 pgsql2latex.py -o OUTPUTFILE -`.
 To use the `OUTPUTFILE` inside a LaTex document, just add a input-command
@@ -125,6 +141,16 @@ To use the `OUTPUTFILE` inside a LaTex document, just add a input-command
 
 Changelog
 ---------
+  * 0.8
+      - Tab-separated-values (TSV) support
+      - Support for different input types (currently only Postgres and TSV)
+      - Periods instead of single attributes as time point start/end (boundary
+        types ignored, i.e., always closed intervals used)
+  * 0.7
+      - Table above graphs representation with -A or --All
+  * 0.6
+      - Port to Python 3
+      - Inclusive intervals as option
   * 0.5
       - TIKZ-config lines are now key/value pairs
       - Additional config parameters to tweak the TEX output, i.e., subfigure
